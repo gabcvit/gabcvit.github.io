@@ -33,7 +33,7 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/eslint-config-typescript": "^14.6.0",
     "autoprefixer": "^10.4.21",
-    "cypress": "^14.4.0",
+    "cypress": "^16.5.1",
     "eslint": "^9.13.0",
     "eslint-plugin-vue": "^10.0.0",
     "feed": "^5.1.0",

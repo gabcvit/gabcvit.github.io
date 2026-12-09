@@ -9,33 +9,9 @@ on:
     types: [opened, reopened, synchronize]
 
 jobs:
-  setup:
-    name: Setup
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Upload Node Modules Cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node_modules-
-
   test:
     name: Test
     runs-on: ubuntu-latest
-    needs: ['setup']
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,14 +21,10 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Restore Node Modules Cache
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node_modules-
-
+      # cypress-io/github-action installs the dependencies itself
+      # (npm ci, honouring package-lock.json) and caches the npm cache
+      # and the Cypress binary per version — no manual node_modules
+      # cache is needed (npm ci would wipe it right away anyway).
       - name: Run Cypress tests
         uses: cypress-io/github-action@v6
         with:
@@ -62,7 +34,7 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
-    needs: ['setup', 'test']
+    needs: ['test']
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
     - name: Checkout repository
@@ -73,13 +45,8 @@ jobs:
       with:
         node-version-file: '.nvmrc'
 
-    - name: Restore Node Modules Cache
-      uses: actions/cache@v4
-      with:
-        path: node_modules
-        key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
-        restore-keys: |
-          ${{ runner.os }}-node_modules-
+    - name: Install dependencies
+      run: npm ci
 
     - name: Deploy
       run: |
