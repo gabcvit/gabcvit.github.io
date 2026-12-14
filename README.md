@@ -22,7 +22,7 @@ Main characteristics:
 - TypeScript (strict mode)
 - Vite
 - `vite-ssg`
-- `unplugin-vue-router`
+- `vue-router` file-based routing (`vue-router/vite`)
 - `unplugin-vue-markdown`
 - `unplugin-auto-import`
 - `unplugin-vue-components`
@@ -80,7 +80,7 @@ duration: 5min
 
 ### Prerequisites
 
-- Node.js (current LTS recommended)
+- Node.js 24 (see `.nvmrc`)
 - npm
 
 ### Install
