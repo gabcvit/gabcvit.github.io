@@ -7,10 +7,11 @@ This file defines how coding agents should work in this repository. It provides 
 - Framework: Vue 3 + TypeScript
 - Build tool: Vite
 - Static generation: `vite-ssg`
-- Routing: `unplugin-vue-router` (file-based routes from `pages/`)
+- Routing: `vue-router` 5 with its built-in file-based routing plugin (`vue-router/vite`, routes from `pages/`)
 - Content: Markdown pages/posts + TypeScript data files
 - Styling: Tailwind CSS + global CSS in `src/styles/style.css`
 - Testing: Cypress E2E
+- Runtime: Node 24 (`.nvmrc`), npm 11
 - Deployment: GitHub Pages via `gh-pages`
 
 ## Architecture Overview
@@ -33,7 +34,7 @@ This file defines how coding agents should work in this repository. It provides 
 
 ## Build/Plugin Pipeline (Key Behavior)
 Defined in `vite.config.ts`:
-- `unplugin-vue-router`
+- `vue-router/vite` (file-based routing, formerly `unplugin-vue-router`)
   - Scans `pages/` and generates typed routes
   - Supports `.vue` and `.md`
   - Adds markdown frontmatter to `route.meta.headerMatter` (except files explicitly skipped by config)
@@ -61,6 +62,7 @@ Defined in `vite.config.ts`:
 - Dev server: `npm run dev`
 - Lint: `npm run lint`
 - Tests: `npm run test`
+- CI (`.github/workflows/main_workflow.yml`): the Test job runs `npm run build` then Cypress against the dev server; Deploy runs only on `main`
 - Production build (full pipeline): `npm run build`
   - Runs SSG build
   - Generates RSS/Atom/JSON feeds
@@ -100,7 +102,7 @@ Agents must enforce these principles in every change:
 - Type props with `defineProps<{ field: Type }>()`; use `withDefaults` only when defaults are needed
 - Use `computed<Type[]>(() => {...})` for typed derived state
 - Page-level components query `useRouter()` directly — do not prop-drill lists down from a parent
-- For router imports use `vue-router/auto` (not bare `vue-router`) to retain typed route metadata
+- Import router APIs from `vue-router` (typed routes come from the generated `typed-router.d.ts`); `vue-router/auto` and `unplugin-vue-router` are deprecated
 - Auto-imports are active for `ref`, `computed`, `watch`, `useRouter`, `useRoute` — no manual import needed
 - `@/` is the canonical alias for `src/`; do not use `~/` in new code
 
@@ -171,6 +173,8 @@ Adding a post = adding a file in `pages/blog/`. The list updates automatically.
 | **Sitemap is manually maintained** | Individual blog post URLs are **not** auto-added to `vite-plugin-sitemap`. Update `vite.config.ts` `dynamicRoutes` when adding a new top-level page. |
 | **Do not create a blog manifest file** | The blog list is computed from `router.getRoutes()` — a separate index would immediately become stale. |
 | **Auto-imports do not cover new composables** | If you add a new composable, either import it manually or add it to `AutoImport.imports` in `vite.config.ts`. |
+| **npm 11 blocks install scripts** | Dependency install scripts only run if approved in `package.json` `allowScripts` (currently `cypress`, which downloads its binary, and `esbuild`). A new dependency that needs a postinstall must be approved with `npm install-scripts approve <pkg> --no-allow-scripts-pin`. |
+| **TypeScript is pinned to ~6.0** | `typescript-eslint` supports TS `<6.1.0`; don't bump to 6.1+/7 until it does. |
 | **CNAME is ephemeral** | `dist/CNAME` is written at build time. A raw `vite build` without `npm run build` will produce a dist without CNAME, breaking the custom domain on deploy. |
 
 ## Repository-Specific Guardrails

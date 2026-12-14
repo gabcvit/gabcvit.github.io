@@ -21,7 +21,7 @@
 
 <script lang="ts" setup>
 import {computed} from "vue";
-import {useRoute} from "vue-router/auto";
+import {useRoute} from "vue-router";
 
 const variantStyles = {
   orange: 'text-orange-600',

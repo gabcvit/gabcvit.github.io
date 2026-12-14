@@ -18,3 +18,10 @@ updates:
         patterns:
           - "vite*"
           - "@vitejs/*"
+
+  # Keep the CI actions themselves current too (stale actions running on a
+  # deprecated Node runtime is what broke CI in Dec 2026).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
