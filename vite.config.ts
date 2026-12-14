@@ -1,19 +1,19 @@
 import { defineConfig } from 'vite'
 import Vue from '@vitejs/plugin-vue'
-import VueRouter from 'unplugin-vue-router/vite'
+import VueRouter from 'vue-router/vite'
 import { resolve } from 'node:path'
 import fs from 'fs-extra'
 import matter from 'gray-matter'
 import Markdown from 'unplugin-vue-markdown/vite'
 import Components from 'unplugin-vue-components/vite'
 import AutoImport from 'unplugin-auto-import/vite'
-import { VueRouterAutoImports } from 'unplugin-vue-router'
+import { VueRouterAutoImports } from 'vue-router/unplugin'
 import Sitemap from 'vite-plugin-sitemap'
 
 export default defineConfig({
   resolve: {
     alias: [
-      { find: '@/', replacement: `${resolve(__dirname, 'src')}/` },
+      { find: '@/', replacement: `${resolve(import.meta.dirname, 'src')}/` },
     ],
   },
   optimizeDeps: {
@@ -25,6 +25,9 @@ export default defineConfig({
   plugins: [
     VueRouter({
       extensions: ['.vue', '.md'],
+      dts: 'typed-router.d.ts',
+      // Keep current case-insensitive matching (vue-router 6 will default to true)
+      caseSensitive: false,
       routesFolder: [
         {
           src: 'pages',

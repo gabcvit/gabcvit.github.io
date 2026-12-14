@@ -1,7 +1,7 @@
 ﻿<script setup lang="ts">
 import { portfolio } from '@/data/portfolio';
 import PageHeader from '../PageHeader.vue';
-import { useRouter } from 'vue-router/auto'
+import { useRouter } from 'vue-router'
 import RssIcon from "@/assets/rss-icon.svg?raw";
 
 const router = useRouter()
