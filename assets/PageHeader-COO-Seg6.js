@@ -1,0 +1,1 @@
+import{k as e,l as t,p as n,v as r}from"./app-DAP6zKL4.js";var i={class:`animate-fadeIn`},a=n({__name:`PageHeader`,props:{title:{}},setup(n){return(a,o)=>(r(),t(`h1`,i,e(n.title),1))}});export{a as t};

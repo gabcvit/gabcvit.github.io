@@ -1,0 +1,1 @@
+import{l as e,o as t,v as n}from"./app-DAP6zKL4.js";import{t as r}from"./vue.CRUyf2JW-CLEE_BDi.js";var i=[],a={__name:`[...404]`,setup(i,{expose:a}){return a({frontmatter:{meta:[]}}),r({meta:[]}),(r,i)=>(n(),e(`div`,null,[...i[0]||=[t(`h1`,null,`404`,-1),t(`p`,null,`Sorry, couldn’t find this page`,-1)]]))}};export{a as default,i as meta};

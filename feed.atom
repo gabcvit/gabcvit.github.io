@@ -2,12 +2,12 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://gabcvit.dev/</id>
     <title>Gabriel Vitali</title>
-    <updated>2026-03-23T23:26:44.080Z</updated>
+    <updated>2026-12-14T23:17:56.872Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Gabriel Vitali</name>
         <email>vitali.gabriel@gmail.com</email>
-        <uri>https://gabcvit.dev</uri>
+        <uri>https://gabcvit.dev/</uri>
     </author>
     <link rel="alternate" href="https://gabcvit.dev/"/>
     <link rel="self" href="https://gabcvit.dev/feed.atom"/>
@@ -47,7 +47,7 @@
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -150,7 +150,7 @@
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -220,7 +220,7 @@ To implement it: use react-native, expo and typescript.
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -279,7 +279,7 @@ To implement it: use react-native, expo and typescript.
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -345,7 +345,7 @@ By contrast, decentralized technologies:</p>
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -413,7 +413,7 @@ By contrast, decentralized technologies:</p>
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -481,7 +481,7 @@ By contrast, decentralized technologies:</p>
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
     <entry>
@@ -559,7 +559,7 @@ The <strong>Agile Manifesto</strong>, created in 2001 by a group of very experie
         <author>
             <name>Gabriel Vitali</name>
             <email>vitali.gabriel@gmail.com</email>
-            <uri>https://gabcvit.dev</uri>
+            <uri>https://gabcvit.dev/</uri>
         </author>
     </entry>
 </feed>
