@@ -11,16 +11,18 @@ on:
 jobs:
   test:
     name: Test
-    # Pinned: ubuntu-latest moved from 24.04 to 26.04 (GitHub rollout,
-    # Oct 19 - Nov 19, 2026) and the Cypress step broke on the new image.
-    # Re-evaluate on 26.04 before moving this pin.
+    # Pinned to a known OS image so runner image rollouts can't change the
+    # environment under us. Note: the Dec 2026 CI breakage was not caused by
+    # the 26.04 image (it failed identically on 24.04); it coincided with
+    # cypress-io/github-action@v6 (a Node 20 action) being force-run on
+    # Node 24. v7 is built for Node 24.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
 
@@ -28,11 +30,16 @@ jobs:
       # (npm ci, honouring package-lock.json) and caches the npm cache
       # and the Cypress binary per version — no manual node_modules
       # cache is needed (npm ci would wipe it right away anyway).
-      - name: Run Cypress tests
-        uses: cypress-io/github-action@v6
+      # The Cypress binary is downloaded by its postinstall script, which
+      # npm 11 only runs because package.json "allowScripts" approves it.
+      # `build` runs the full production pipeline first, so a dependency
+      # update that breaks `npm run build` fails here instead of at deploy.
+      - name: Build and run Cypress tests
+        uses: cypress-io/github-action@v7
         with:
+          build: npm run build
           start: npx vite --host
-          wait-on: 'http://localhost:5173'
+          wait-on: 'http://127.0.0.1:5173'
 
   deploy:
     name: Deploy
@@ -41,10 +48,10 @@ jobs:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set up Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version-file: '.nvmrc'
 
